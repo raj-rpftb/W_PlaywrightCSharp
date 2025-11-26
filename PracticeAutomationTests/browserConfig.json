@@ -1,0 +1,27 @@
+{
+  "browsers": [
+    {
+      "name": "chromium",
+      "enabled": true,
+      "headless": false,
+      "slowMo": 0
+    },
+    {
+      "name": "firefox",
+      "enabled": true,
+      "headless": false,
+      "slowMo": 0
+    },
+    {
+      "name": "webkit",
+      "enabled": true,
+      "headless": false,
+      "slowMo": 0
+    }
+  ],
+  "defaultBrowser": "chromium",
+  "parallelExecution": false,
+  "screenshotOnFailure": true,
+  "videoOnFailure": false,
+  "traceOnFailure": false
+}

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playwright Test Report - PracticeAutomationTests</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .stat-card .number {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .stat-card .label {
+            font-size: 14px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .stat-card.passed .number { color: #28a745; }
+        .stat-card.failed .number { color: #dc3545; }
+        .stat-card.skipped .number { color: #ffc107; }
+        .stat-card.duration .number { color: #17a2b8; font-size: 28px; }
+        
+        .test-details {
+            padding: 30px;
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+        }
+        
+        .test-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .test-case {
+            background: #f8f9fa;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .test-case.failed {
+            border-left-color: #dc3545;
+        }
+        
+        .test-case-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .test-case-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .test-case-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .test-case-status.passed {
+            background: #28a745;
+            color: white;
+        }
+        
+        .test-case-status.failed {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .test-steps {
+            margin-top: 15px;
+        }
+        
+        .step {
+            padding: 10px;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .step-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+        
+        .step-icon.passed {
+            background: #28a745;
+            color: white;
+        }
+        
+        .step-icon.failed {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .step-text {
+            flex: 1;
+            color: #555;
+        }
+        
+        .step-duration {
+            color: #999;
+            font-size: 12px;
+        }
+        
+        .tags {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .screenshot-section {
+            margin-top: 15px;
+        }
+        
+        .screenshot-section img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>?? Playwright Test Report</h1>
+            <p>Practice Automation Tests - Login Feature</p>
+            <p style="font-size: 14px; margin-top: 10px;">Generated: <span id="timestamp"></span></p>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card passed">
+                <div class="number">1</div>
+                <div class="label">Passed</div>
+            </div>
+            <div class="stat-card failed">
+                <div class="number">0</div>
+                <div class="label">Failed</div>
+            </div>
+            <div class="stat-card skipped">
+                <div class="number">0</div>
+                <div class="label">Skipped</div>
+            </div>
+            <div class="stat-card duration">
+                <div class="number">~32s</div>
+                <div class="label">Duration</div>
+            </div>
+        </div>
+        
+        <div class="test-details">
+            <div class="test-section">
+                <h2>?? Login Functionality</h2>
+                
+                <div class="test-case">
+                    <div class="test-case-header">
+                        <div class="test-case-title">? Successful login with valid credentials</div>
+                        <div class="test-case-status passed">Passed</div>
+                    </div>
+                    
+                    <div class="tags">
+                        <span class="tag">login</span>
+                        <span class="tag">smoke</span>
+                        <span class="tag">regression</span>
+                        <span class="tag">positive</span>
+                        <span class="tag">critical</span>
+                    </div>
+                    
+                    <div class="test-steps">
+                        <div class="step">
+                            <div class="step-icon passed">?</div>
+                            <div class="step-text"><strong>Given</strong> I launch the browser</div>
+                            <div class="step-duration">1.3s</div>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-icon passed">?</div>
+                            <div class="step-text"><strong>And</strong> I navigate to the login page</div>
+                            <div class="step-duration">25.7s</div>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-icon passed">?</div>
+                            <div class="step-text"><strong>Then</strong> the login page should be displayed</div>
+                            <div class="step-duration">0.1s</div>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-icon passed">?</div>
+                            <div class="step-text"><strong>When</strong> I enter username "practice" and password "SuperSecretPassword!"</div>
+                            <div class="step-duration">0.1s</div>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-icon passed">?</div>
+                            <div class="step-text"><strong>And</strong> I click the login button</div>
+                            <div class="step-duration">1.1s</div>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-icon passed">?</div>
+                            <div class="step-text"><strong>Then</strong> I should be redirected to the secure page</div>
+                            <div class="step-duration">3.3s</div>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-icon passed">?</div>
+                            <div class="step-text"><strong>And</strong> I should see the success message "You logged into a secure area!"</div>
+                            <div class="step-duration">0.0s</div>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-icon passed">?</div>
+                            <div class="step-text"><strong>And</strong> the Logout button should be visible</div>
+                            <div class="step-duration">0.0s</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="test-section">
+                <h2>?? Test Summary</h2>
+                <div style="padding: 20px; background: #f8f9fa; border-radius: 8px;">
+                    <p style="margin-bottom: 10px;"><strong>Feature:</strong> Login functionality</p>
+                    <p style="margin-bottom: 10px;"><strong>Framework:</strong> Playwright .NET 9 + Reqnroll + NUnit</p>
+                    <p style="margin-bottom: 10px;"><strong>Browser:</strong> Chromium (Headless: false)</p>
+                    <p style="margin-bottom: 10px;"><strong>Test URL:</strong> https://practice.expandtesting.com/login</p>
+                    <p><strong>Status:</strong> <span style="color: #28a745; font-weight: bold;">All tests passed ?</span></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Generated by Playwright .NET Test Automation Framework</p>
+            <p style="margin-top: 5px;">C:\Work\W_PlaywrightCSharp\PracticeAutomationTests</p>
+        </div>
+    </div>
+    
+    <script>
+        // Set timestamp
+        document.getElementById('timestamp').textContent = new Date().toLocaleString();
+    </script>
+</body>
+</html>

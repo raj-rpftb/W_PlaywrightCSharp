@@ -1,0 +1,18 @@
+{
+  "parallelExecution": {
+    "enabled": true,
+    "maxDegreeOfParallelism": 3,
+    "parallelScope": "Fixtures",
+    "workerCount": 0
+  },
+  "assembly": {
+    "parallelizable": true,
+    "levelOfParallelism": 3
+  },
+  "fixture": {
+    "parallelizable": true
+  },
+  "test": {
+    "parallelizable": false
+  }
+}

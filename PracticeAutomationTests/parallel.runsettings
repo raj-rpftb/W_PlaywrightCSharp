@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <RunConfiguration>
+    <!-- Number of test assemblies to run in parallel -->
+    <MaxCpuCount>3</MaxCpuCount>
+    
+    <!-- Target platform for test execution -->
+    <TargetPlatform>x64</TargetPlatform>
+    
+    <!-- Framework version for test execution -->
+    <TargetFrameworkVersion>net9.0</TargetFrameworkVersion>
+    
+    <!-- Results directory -->
+    <ResultsDirectory>.\TestResults</ResultsDirectory>
+    
+    <!-- Collect code coverage -->
+    <CollectSourceInformation>false</CollectSourceInformation>
+  </RunConfiguration>
+
+  <!-- NUnit specific settings -->
+  <NUnit>
+    <!-- Number of worker threads -->
+    <NumberOfTestWorkers>3</NumberOfTestWorkers>
+    
+    <!-- Where to run tests in parallel -->
+    <ParallelScope>Fixtures</ParallelScope>
+    
+    <!-- Default timeout for tests (in milliseconds) -->
+    <DefaultTimeout>120000</DefaultTimeout>
+    
+    <!-- Random seed for test order -->
+    <RandomSeed>0</RandomSeed>
+    
+    <!-- Work directory for tests -->
+    <WorkDirectory>.</WorkDirectory>
+    
+    <!-- Stop on error -->
+    <StopOnError>false</StopOnError>
+  </NUnit>
+
+  <!-- Logging settings -->
+  <LoggerRunSettings>
+    <Loggers>
+      <Logger friendlyName="console" enabled="True">
+        <Configuration>
+          <Verbosity>normal</Verbosity>
+        </Configuration>
+      </Logger>
+      <Logger friendlyName="trx" enabled="False" />
+      <Logger friendlyName="html" enabled="False" />
+    </Loggers>
+  </LoggerRunSettings>
+</RunSettings>
